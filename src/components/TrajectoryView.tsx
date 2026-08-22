@@ -567,7 +567,7 @@ function Spacecraft({
       {/* Leader + label (kept unscaled so it stays readable) */}
       <mesh ref={leaderRef}>
         <cylinderGeometry args={[0.012, 0.012, 1, 10]} />
-        <meshBasicMaterial color="#a8ffe8" transparent opacity={0.42} toneMapped={false} depthWrite={false} />
+        <meshBasicMaterial color="#8ec8ff" transparent opacity={0.42} toneMapped={false} depthWrite={false} />
       </mesh>
       <group ref={labelRef}>
         <Html center distanceFactor={17} style={{ pointerEvents: 'none' }}>
@@ -581,10 +581,10 @@ function Spacecraft({
   )
 }
 
-const C_TRAIL_A = new THREE.Color('#41ffb3')
-const C_TRAIL_B = new THREE.Color('#ff6bcb')
-const C_TRAIL_C = new THREE.Color('#ffc14d')
-const C_TRAIL_D = new THREE.Color('#6bb5ff')
+const C_TRAIL_A = new THREE.Color('#5eb8ff')
+const C_TRAIL_B = new THREE.Color('#f0a830')
+const C_TRAIL_C = new THREE.Color('#9ab4cc')
+const C_TRAIL_D = new THREE.Color('#7ec8ff')
 
 function AnimatedTrail({
   path,
@@ -636,26 +636,26 @@ function AnimatedTrail({
       <Line
         ref={lineRef2}
         points={path}
-        color="#ff9cf0"
+        color="#f0a830"
         lineWidth={1.4}
         dashed
         dashSize={0.14}
         gapSize={0.22}
         dashScale={2.8}
         transparent
-        opacity={0.55}
+        opacity={0.45}
       />
       <Line
         ref={lineRef3}
         points={path}
-        color="#7aefff"
+        color="#7ec8ff"
         lineWidth={1.1}
         dashed
         dashSize={0.1}
         gapSize={0.28}
         dashScale={3.2}
         transparent
-        opacity={0.45}
+        opacity={0.4}
       />
     </group>
   )
@@ -703,8 +703,8 @@ function TrajectoryArrows({ reducedMotion }: { reducedMotion: boolean }) {
             <coneGeometry args={[0.06, 0.18, 12]} />
             <meshStandardMaterial
               color="#ffffff"
-              emissive="#9fffe2"
-              emissiveIntensity={0.6}
+              emissive="#5eb8ff"
+              emissiveIntensity={0.55}
               roughness={0.35}
               metalness={0.2}
             />
@@ -843,11 +843,11 @@ function TrajectoryScene({
 
   return (
     <>
-      <color attach="background" args={['#000000']} />
+      <color attach="background" args={['#000208']} />
       <ambientLight intensity={0.2} />
-      <hemisphereLight args={['#c4d4f0', '#06090e', 0.32]} />
+      <hemisphereLight args={['#b8c8e0', '#050810', 0.32]} />
       <SunLighting />
-      <pointLight position={[0, 0, 0]} intensity={0.26} color="#b8cff5" distance={95} decay={2} />
+      <pointLight position={[0, 0, 0]} intensity={0.26} color="#9bb8e8" distance={95} decay={2} />
       <AdaptiveEmbedFraming initialPosition={initialPosition} initialTarget={initialTarget} />
       <MissionStarfield
         radius={920}

@@ -25,6 +25,7 @@ Served from GitHub Pages (`gh-pages` branch). Deploy from this repo with `npm ru
 
 - **React 19** + **TypeScript** + **Vite**
 - **Three.js** via **@react-three/fiber** and **@react-three/drei**
+- **Vitest** + **happy-dom** for unit tests
 - **ESLint** (flat config)
 
 ## Environment variables
@@ -43,6 +44,7 @@ npm install
 npm run dev      # local dev server
 npm run build    # typecheck + production build (root base path)
 npm run lint     # ESLint
+npm test         # unit tests (Vitest)
 npm run preview  # serve the production build locally
 npm run deploy   # GH Pages build (subpath) + publish to gh-pages branch
 ```

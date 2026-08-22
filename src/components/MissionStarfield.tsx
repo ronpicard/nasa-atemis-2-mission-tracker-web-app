@@ -34,7 +34,15 @@ export function MissionStarfield({ radius, depth, count, reducedMotion }: Props)
       positions[i * 3 + 1] = r * st * Math.sin(phi)
       positions[i * 3 + 2] = r * Math.cos(theta)
 
-      c.setHSL((i / Math.max(1, count - 1)) % 1, 0.32 + Math.random() * 0.18, 0.58 + Math.random() * 0.14)
+      // Cool MCC starfield: white / pale blue / faint amber — no rainbow neon
+      const roll = Math.random()
+      if (roll < 0.72) {
+        c.setHSL(0.58 + Math.random() * 0.08, 0.08 + Math.random() * 0.12, 0.72 + Math.random() * 0.2)
+      } else if (roll < 0.92) {
+        c.setHSL(0.55 + Math.random() * 0.1, 0.35 + Math.random() * 0.25, 0.62 + Math.random() * 0.18)
+      } else {
+        c.setHSL(0.1 + Math.random() * 0.06, 0.45 + Math.random() * 0.2, 0.62 + Math.random() * 0.15)
+      }
       colors[i * 3] = c.r
       colors[i * 3 + 1] = c.g
       colors[i * 3 + 2] = c.b
