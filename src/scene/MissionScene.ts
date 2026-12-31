@@ -295,10 +295,11 @@ export class MissionScene {
       }
       // Leave room for the opening message on tall screens.
       if (!wide && !this.clock.started) y0 -= 0.8 * (y1 - y0)
-      if (wide && !this.clock.started && this.height < 460) y0 -= 1.1 * (y1 - y0)
       const fit = Math.max((y1 - y0 + 60_000) / (2 * half), (x1 - x0 + (wide ? 150_000 : 70_000)) / (2 * half * aspect))
+      // Same on short, wide screens: slide the path up, clear of the text.
+      const slide = wide && !this.clock.started && this.height < 460 ? 0.27 * 2 * half * fit : 0
       return {
-        target: add(scale(right, (x0 + x1) / 2), up, (y0 + y1) / 2), forward: scale(PLANE, -1), up,
+        target: add(scale(right, (x0 + x1) / 2), up, (y0 + y1) / 2 - slide), forward: scale(PLANE, -1), up,
         distance: fit, fov: FOV, yaw: 0, pitch: wide ? -0.2 : -0.1, min: 15_000, max: 1_600_000,
       }
     }
@@ -566,7 +567,9 @@ export class MissionScene {
       if (t < 12_000 && !hidden(pad)) want('pad', pad, 0)
       if (t > 700_000 && !hidden(end)) want('splash', end, 0)
     }
-    const placed = placeLabels(boxes, w, h, [{ l: w - 70, t: 0, r: w, b: 122 }])
+    const blocked = [{ l: w - 70, t: 0, r: w, b: 122 }]
+    if (!this.clock.started) blocked.push({ l: 0, t: h - 165, r: 380, b: h }) // The opening message.
+    const placed = placeLabels(boxes, w, h, blocked)
     for (const [id, el] of this.labels) {
       const p = placed.get(id)
       el.style.opacity = p ? '1' : '0'
