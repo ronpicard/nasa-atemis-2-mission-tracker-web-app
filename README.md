@@ -1,60 +1,58 @@
-# Artemis II Mission Tracker
+# Artemis II Mission Replay
 
-A fan-built **mission control–style dashboard** for **Artemis II**: clocks, a **3D Earth–Moon trajectory** (React Three Fiber), live-style **telemetry**, **MET replay**, NASA **news wire**, briefing and transcript panels, and links to official coverage.
+Replay NASA's Artemis II mission in 3D, from launch on April 1, 2026 to splashdown on April 10. Play it, scrub it, or jump to an event. The distance, speed and view always match the moment you are watching.
 
-**Not affiliated with NASA.** Use [NASA’s official tracker](https://www.nasa.gov/trackartemis) for authoritative mission status.
+**[Open the app](https://ronpicard.github.io/nasa-atemis-2-mission-tracker-web-app/)**
 
-## Live site
+This is an unofficial fan project. It is not made, endorsed or checked by NASA. For official information see [NASA's Artemis II page](https://www.nasa.gov/mission/artemis-ii/).
 
-**[ronpicard.github.io/nasa-atemis-2-mission-tracker-web-app](https://ronpicard.github.io/nasa-atemis-2-mission-tracker-web-app/)**
+## What it does
 
-Served from GitHub Pages (`gh-pages` branch). Deploy from this repo with `npm run deploy` (see below).
+- Plays the 9 days, 1 hour and 32 minutes in about 5 minutes, slowing down for the important parts. Fixed speeds go from real time to 6 hours per second.
+- Six views: guided, whole path, beside Orion, Moon flyby, Earth, and out the window. Drag to look around and pinch or scroll to zoom.
+- 27 events, each linked to its source.
+- Works with touch, keyboard and reduced motion. Without 3D graphics, the timeline and numbers still work.
+- Links to a moment, such as `#t=432330&view=moon`.
+- Shows the latest posts from NASA's missions blog, or a plain link if the feed is down.
 
-## What’s in the app
+## What is real
 
-- **Clocks** — Zulu (UTC) and local time with fractional seconds.
-- **3D trajectory** — Illustrative free-return path with Earth (textures, night lights, launch/splashdown markers), Moon, spacecraft model, trail, and sun-oriented lighting.
-- **Solar backdrop** — Sun (procedural surface), and other planets placed along today’s Earth→Sun direction at **approximate relative sizes** (schematic positions).
-- **Telemetry** — Polls an AROW-style JSON API (configurable); falls back to a **reference timeline** when offline or in replay. Distance/speed/phase, MET with scenario Zulu, optional attitude-style fields.
-- **Replay** — Scrub MET on a timeline; jump back to “live” clock mode. After the modeled mission length, clocks/telemetry can keep advancing while the 3D path stays clamped.
-- **NASA news** — Fetches the public [nasa.gov feed](https://www.nasa.gov/feed/) directly (CORS-friendly).
-- **Mission briefing & transcript** — Static/educational panels; crew portraits where used.
-- **Streams** — Links to official streams (no embedded players, for reliability).
+| Part | Source |
+| --- | --- |
+| Orion's path, upper stage separation to entry | NASA/JSC reconstructed trajectory: 13,303 positions, thinned to stay within 1 km of each |
+| Moon and Sun positions, event times | [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) and NASA's mission blog |
+| Earthset, Earthrise, eclipse, closest and farthest points | Calculated from that trajectory. Tests compare them with NASA's published figures |
+| First 3 h 23 min and last 14 min | **Estimated** to fit published times, orbits and altitudes. Drawn in yellow, marked ≈ |
+| Orion's attitude and surface detail, rocket, flames, parachutes, ground, clouds | **Illustration only** |
 
-## Tech stack
+Nothing here is live telemetry.
 
-- **React 19** + **TypeScript** + **Vite**
-- **Three.js** via **@react-three/fiber** and **@react-three/drei**
-- **Vitest** + **happy-dom** for unit tests
-- **ESLint** (flat config)
+## Development
 
-## Environment variables
-
-Create a `.env` (or `.env.local`) in the project root if you need to override defaults:
-
-| Variable | Purpose |
-|----------|---------|
-| `VITE_ARTEMIS_API_BASE` | Base URL for telemetry JSON (no trailing slash). Default: `https://artemis.cdnspace.ca` |
-| `VITE_MISSION_T0` | ISO mission reference epoch for MET / timeline (default is set in `missionTimeline.ts`) |
-
-## Scripts
+Needs Node 22 or later.
 
 ```bash
-npm install
-npm run dev      # local dev server
-npm run build    # typecheck + production build (root base path)
-npm run lint     # ESLint
-npm test         # unit tests (Vitest)
-npm run preview  # serve the production build locally
-npm run deploy   # GH Pages build (subpath) + publish to gh-pages branch
+npm ci
+npm run dev      # local server
+npm run lint
+npm test
+npm run build
+npm run deploy   # build for GitHub Pages and publish to gh-pages
 ```
 
-`npm run deploy` runs `scripts/gh-pages-build.mjs` with `GH_PAGES=true` so Vite uses the base path from `package.json` → `config.gh_pages_base` (`/nasa-atemis-2-mission-tracker-web-app/`).
+`node scripts/build-mission-data.mjs` rebuilds `src/data/trajectory.json` and `public/data/stars.json`. It downloads the sources once and keeps them in `.cache/`.
 
-## Repository
+- `src/lib/`: trajectory, sky geometry, events, clock and pacing. No 3D code, all tested.
+- `src/scene/`: the three.js scene, in true scale.
+- `src/components/`: controls and text.
 
-**[github.com/ronpicard/nasa-atemis-2-mission-tracker-web-app](https://github.com/ronpicard/nasa-atemis-2-mission-tracker-web-app)**
+## Credits
 
-## License / disclaimer
+- Trajectory: NASA/JSC and NAIF/JPL
+- Moon map and terrain: NASA's Scientific Visualization Studio, Lunar Reconnaissance Orbiter
+- Earth maps: NASA Blue Marble and Black Marble
+- Stars: ESA, Hipparcos
+- Crew portraits: NASA and CSA
+- Fonts: Barlow, SIL Open Font License
 
-This project is an independent educational UI. Orbital geometry, telemetry mirrors, and timelines are **illustrative or third-party** unless noted otherwise. Always rely on **NASA** and **contractor** channels for real mission operations.
+The code is under the [MIT License](LICENSE).
