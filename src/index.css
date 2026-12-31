@@ -210,9 +210,9 @@ footer p + p { margin-top: 8px; }
   .clock strong { font-size: 1.25rem; min-width: 0; }
   .clock-date { order: 3; margin-left: 0; text-align: left; }
   .clock-date strong { font-size: 1.0625rem; }
-  .speed { order: 4; }
+  .speed { order: 4; flex: 1 1 150px; justify-content: flex-end; }
   .speed span { display: none; }
-  .speed small { max-width: 7.5em; text-align: right; line-height: 1.2; }
+  .speed small { min-width: 0; max-width: 7.5em; text-align: right; line-height: 1.2; }
   .phases span:not(.on) { color: transparent; }
   .phases .on { overflow: visible; }
   .side { border-left: 0; border-top: 1px solid var(--line); }
@@ -234,7 +234,7 @@ footer p + p { margin-top: 8px; }
   .transport-buttons { width: 100%; }
   .clock { margin-left: 0; text-align: left; }
   .clock-date { margin-left: auto; }
-  .speed { width: 100%; margin: 0; }
+  .speed { flex-basis: 100%; justify-content: flex-start; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
